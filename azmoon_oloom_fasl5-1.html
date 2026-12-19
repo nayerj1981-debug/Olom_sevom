@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آزمون علوم سوم - فصل پنجم</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#dff6ff,#fff0f7);font-family:Tahoma,Arial,sans-serif;color:#234}
+main{max-width:760px;margin:18px auto;padding:16px}.card{background:white;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 5px 18px #39718a20}
+h1{color:#147ca2;text-align:center;font-size:25px}h2{font-size:19px;color:#176b8d}.sub{text-align:center;color:#567}input{width:100%;padding:14px;border:1px solid #b8dce8;border-radius:12px;font-size:17px}button{border:0;border-radius:13px;padding:14px 20px;background:#1598ad;color:white;font-size:17px;font-weight:bold;width:100%;margin-top:12px}button:disabled{opacity:.45}.opt{display:block;background:#f0f9fc;padding:12px;margin:8px 0;border-radius:12px;cursor:pointer}.opt input{width:auto;margin-left:8px}.meta{display:flex;justify-content:space-between;color:#568;font-size:14px}.result{text-align:center;padding:20px;border-radius:18px;background:#e8f8ed}.hidden{display:none}.progress{height:9px;background:#e2edf0;border-radius:20px;overflow:hidden}.bar{height:100%;background:#20aa9b;width:0}small{color:#668}
+</style>
+<main>
+<section class="card" id="intro">
+<h1>💧 سفر شگفت‌انگیز آب</h1><h2 style="text-align:center">آزمون علوم پایه سوم ـ فصل پنجم</h2>
+<p class="sub">۱۵ سؤال چهارگزینه‌ای | آب، ماده‌ی باارزش</p>
+<p style="text-align:center;font-size:52px;margin:8px">☀️ ☁️ 🌧️</p>
+<label for="student">نام و نام خانوادگی دانش‌آموز</label><input id="student" placeholder="نام خود را بنویسید">
+<p><b>طراح آزمون: خانم جهاندار</b></p>
+<p class="sub">برای هر سؤال یک گزینه را انتخاب کنید. در پایان نتیجه‌ی آزمون نمایش داده می‌شود.</p>
+<button onclick="start()">شروع آزمون 🚀</button>
+</section>
+<section id="quiz" class="hidden">
+<div class="card"><div class="meta"><b id="studentLabel"></b><span id="count">۰ از ۱۵</span></div><div class="progress"><div class="bar" id="bar"></div></div></div>
+<div id="items"></div>
+<div class="card"><button id="finish" disabled onclick="finishQuiz()">ثبت پاسخ‌ها و مشاهده نتیجه 🎉</button><small id="reminder">به همه‌ی سؤال‌ها پاسخ بدهید.</small></div>
+</section>
+<section id="result" class="hidden card"><div class="result"><h1>🏆 نتیجه آزمون</h1><h2 id="who"></h2><div style="font-size:34px;font-weight:bold" id="score"></div><h2 id="level"></h2><p id="message"></p><b>طراح آزمون: خانم جهاندار</b></div><button onclick="location.reload()">شروع آزمون برای دانش‌آموز دیگر ↻</button></section>
+</main>
+<script>
+const data=[{"q": "بیشتر سطح کره‌ی زمین را چه چیزی پوشانده است؟", "o": ["خشکی‌ها", "آب‌ها", "کوه‌ها", "جنگل‌ها"], "a": 1}, {"q": "بیشتر آب‌های موجود روی زمین چه نوع آبی هستند؟", "o": ["شیرین", "قابل آشامیدن", "شور", "آب باران"], "a": 2}, {"q": "مهم‌ترین عامل تبخیر آب در طبیعت چیست؟", "o": ["نور و گرمای خورشید", "وزش باد", "سرمای هوا", "بارش برف"], "a": 0}, {"q": "وقتی آب دریاها گرم می‌شود، چه اتفاقی می‌افتد؟", "o": ["یخ می‌زند", "تبخیر می‌شود", "به نمک تبدیل می‌شود", "به خاک تبدیل می‌شود"], "a": 1}, {"q": "بخار آب پس از بالا رفتن و سرد شدن چه چیزی تشکیل می‌دهد؟", "o": ["رودخانه", "دریا", "ابر", "چشمه"], "a": 2}, {"q": "چه عاملی باعث جابه‌جایی ابرها می‌شود؟", "o": ["نور خورشید", "باد", "خاک", "برف"], "a": 1}, {"q": "باران چگونه تشکیل می‌شود؟", "o": ["با گرم شدن خاک", "با سرد شدن و به هم پیوستن قطره‌های ریز آب در ابر", "با تبخیر نمک", "با وزش باد به تنهایی"], "a": 1}, {"q": "آب پس از بارش باران به کجا برمی‌گردد؟", "o": ["فقط به ابرها", "فقط به کوه‌ها", "به سطح زمین، رودها و دریاها", "فقط به جنگل‌ها"], "a": 2}, {"q": "به گردش همیشگی آب در طبیعت چه می‌گویند؟", "o": ["چرخه‌ی آب", "چرخه‌ی خاک", "چرخه‌ی باد", "چرخه‌ی نور"], "a": 0}, {"q": "در هنگام تبخیر آب شور، چه چیزی در ظرف باقی می‌ماند؟", "o": ["ابر", "نمک", "باران", "بخار نمک"], "a": 1}, {"q": "اگر بخار آب را سرد کنیم، چه اتفاقی می‌افتد؟", "o": ["به آب تبدیل می‌شود", "به خاک تبدیل می‌شود", "ناپدید می‌شود", "به نمک تبدیل می‌شود"], "a": 0}, {"q": "آبی که از بخار شدن آب شور و سرد شدن بخار آن به دست می‌آید، چگونه است؟", "o": ["شور است", "دارای نمک فراوان است", "شیرین است", "غیرقابل تبدیل به آب است"], "a": 2}, {"q": "کدام مورد از راه‌های صرفه‌جویی در مصرف آب است؟", "o": ["باز گذاشتن شیر هنگام مسواک", "شستن حیاط با شیلنگ", "بستن شیر آب هنگام مسواک زدن", "آبیاری در وسط روز"], "a": 2}, {"q": "چرا آب شیرین برای ما بسیار ارزشمند است؟", "o": ["چون همه‌ی آب‌های زمین شیرین هستند", "چون مقدار آب شیرین قابل استفاده کم است", "چون آب شور وجود ندارد", "چون آب شیرین هیچ‌وقت تمام نمی‌شود"], "a": 1}, {"q": "کدام گزینه ترتیب درستی از مراحل چرخه‌ی آب را نشان می‌دهد؟", "o": ["بارش، تبخیر، تشکیل ابر", "تشکیل ابر، بارش، تبخیر", "تبخیر، تشکیل ابر، بارش", "بارش، تشکیل ابر، تبخیر"], "a": 2}];
+let student="",answers={};
+function start(){student=document.getElementById('student').value.trim();if(!student){alert('لطفاً نام دانش‌آموز را وارد کنید.');return}document.getElementById('intro').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');document.getElementById('studentLabel').textContent=student;document.getElementById('items').innerHTML=data.map((x,i)=>`<div class="card"><div class="meta"><b>🌸 سؤال ${i+1}</b><span>یک گزینه</span></div><h2>${x.q}</h2>${x.o.map((v,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}" onchange="choose(${i},${j})"> ${['الف','ب','ج','د'][j]}) ${v}</label>`).join('')}</div>`).join('')}
+function choose(i,j){answers[i]=j;let n=Object.keys(answers).length;document.getElementById('count').textContent=n+' از ۱۵';document.getElementById('bar').style.width=(n/15*100)+'%';document.getElementById('finish').disabled=n!==15;document.getElementById('reminder').textContent=n===15?'همه‌ی پاسخ‌ها ثبت شده‌اند.':'به '+(15-n)+' سؤال دیگر پاسخ بدهید.'}
+function finishQuiz(){let s=data.filter((x,i)=>answers[i]===x.a).length;let level=s>=13?'خیلی خوب':s>=10?'خوب':s>=7?'قابل قبول':'نیاز به تلاش بیشتر';let msg=s>=13?'آفرین! مطالب این فصل را بسیار خوب یاد گرفته‌ای. 🌟':s>=10?'تلاش خوبی داشتی؛ با کمی مرور بهتر هم می‌شوی. 🌷':s>=7?'بعضی از مطالب را دوباره مرور کن و بیشتر تمرین کن. 🌻':'ناامید نشو! با مطالعه و تمرین بیشتر حتماً پیشرفت می‌کنی. 💪';document.getElementById('quiz').classList.add('hidden');document.getElementById('result').classList.remove('hidden');document.getElementById('who').textContent=student;document.getElementById('score').textContent=s+' از ۱۵';document.getElementById('level').textContent=level;document.getElementById('message').textContent=msg}
+</script></html>
